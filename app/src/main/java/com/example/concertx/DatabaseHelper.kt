@@ -115,6 +115,68 @@ class DatabaseHelper(context: Context) :
         }
     }
 
+    fun getConcertById(concertId: Int): ConcertModel? {
+        val db = readableDatabase
+        val cursor = db.rawQuery(
+            "SELECT * FROM $TABLE_CONCERTS WHERE$COL_CONCERT_ID = ?",
+            arrayOf(concertId.toString())
+        )
+        cursor.use {
+            return if (it.moveToFirst()) {
+                ConcertModel(
+                    concertId = it.getInt(it.getColumnIndexOrThrow(COL_CONCERT_ID)),
+                    title = it.getString(it.getColumnIndexOrThrow(COL_TITLE)),
+                    artist = it.getString(it.getColumnIndexOrThrow(COL_ARTIST)),
+                    venue = it.getString(it.getColumnIndexOrThrow(COL_VENUE)),
+                    city = it.getString(it.getColumnIndexOrThrow(COL_CITY)),
+                    latitude = it.getDouble(it.getColumnIndexOrThrow(COL_LATITUDE)),
+                    longitude = it.getDouble(it.getColumnIndexOrThrow(COL_LONGITUDE)),
+                    date = it.getString(it.getColumnIndexOrThrow(COL_DATE)),
+                    price = it.getInt(it.getColumnIndexOrThrow(COL_PRICE)),
+                    image = it.getString(it.getColumnIndexOrThrow(COL_IMAGE)),
+                    description = it.getString(it.getColumnIndexOrThrow(COL_DESCRIPTION)),
+                    stock = it.getInt(it.getColumnIndexOrThrow(COL_STOCK))
+                )
+            } else {
+                null
+            }
+        }
+    }
+
+    fun buyTicketTransaction(userId: Int, concertId: Int, quantity: Int): Boolean {
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            val concert = getConcertById(concertId) ?: return false
+            if (quantity <= 0 || quantity > concert.stock) return false
+
+            val txValues = ContentValues().apply {
+                put(COL_TX_USER_ID, userId)
+                put(COL_TX_CONCERT_ID, concertId)
+                put(COL_QUANTITY, quantity)
+            }
+            val insertedId = db.insert("\"$TABLE_TRANSACTION\"", null, txValues)
+            if (insertedId == -1L) return false
+
+            val newStock = concert.stock - quantity
+            val stockValues = ContentValues().apply {
+                put(COL_STOCK, newStock)
+            }
+            val updatedRows = db.update(
+                TABLE_CONCERTS,
+                stockValues,
+                "$COL_CONCERT_ID = ?",
+                arrayOf(concertId.toString())
+            )
+            if (updatedRows <= 0) return false
+
+            db.setTransactionSuccessful()
+            return true
+        } finally {
+            db.endTransaction()
+        }
+    }
+
     fun insertConcert(concert: ConcertModel): Long {
         val db = writableDatabase
         val values = ContentValues().apply {
