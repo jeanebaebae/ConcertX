@@ -118,7 +118,7 @@ class DatabaseHelper(context: Context) :
     fun getConcertById(concertId: Int): ConcertModel? {
         val db = readableDatabase
         val cursor = db.rawQuery(
-            "SELECT * FROM $TABLE_CONCERTS WHERE$COL_CONCERT_ID = ?",
+            "SELECT * FROM $TABLE_CONCERTS WHERE $COL_CONCERT_ID = ?",
             arrayOf(concertId.toString())
         )
         cursor.use {

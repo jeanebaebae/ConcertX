@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.telephony.SmsManager
+import android.util.Log
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -19,6 +20,7 @@ class OtpActivity : AppCompatActivity() {
         private const val OTP_EXPIRY_MILLIS = 3 * 60 * 1000L // 3 menit
         private const val RESEND_COOLDOWN_MILLIS = 30 * 1000L // 30 detik
         private const val MAX_RESEND_ATTEMPTS = 3
+        private const val SHOW_TEST_OTP_ON_SCREEN = true // Ubah ke false sebelum pengumpulan
     }
 
     private var userId: Int = -1
@@ -28,6 +30,7 @@ class OtpActivity : AppCompatActivity() {
     private var resendCount: Int = 0
     private var cooldownTimer: CountDownTimer? = null
 
+    private lateinit var tvOtpInfo: TextView
     private lateinit var tvResendCode: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,14 +42,12 @@ class OtpActivity : AppCompatActivity() {
         currentOtp = intent.getStringExtra("OTP_CODE").orEmpty()
         otpSentAt = intent.getLongExtra("OTP_SENT_AT", System.currentTimeMillis())
 
-        val tvOtpInfo = findViewById<TextView>(R.id.tv_otp_info)
+        tvOtpInfo = findViewById(R.id.tv_otp_info)
         val etOtpCode = findViewById<EditText>(R.id.et_otp_code)
         val btnVerify = findViewById<Button>(R.id.btn_verify_otp)
         tvResendCode = findViewById(R.id.tv_resend_code)
 
-        if (phoneNumber.isNotEmpty()) {
-            tvOtpInfo.text = "Enter the 6-digit OTP code sent to $phoneNumber."
-        }
+        updateOtpDisplay(showToast = SHOW_TEST_OTP_ON_SCREEN)
 
         btnVerify.setOnClickListener {
             val inputOtp = etOtpCode.text.toString().trim()
@@ -93,7 +94,27 @@ class OtpActivity : AppCompatActivity() {
             currentOtp = Random.nextInt(100000, 1000000).toString()
             otpSentAt = System.currentTimeMillis()
             sendSmsOtp(phoneNumber, currentOtp)
+            updateOtpDisplay(showToast = SHOW_TEST_OTP_ON_SCREEN)
             startResendCooldown()
+        }
+    }
+
+    private fun updateOtpDisplay(showToast: Boolean) {
+        if (currentOtp.isNotEmpty()) {
+            Log.d("OTP_DEBUG", "Active OTP for $phoneNumber: $currentOtp")
+        }
+
+        val baseInfo = if (phoneNumber.isNotEmpty()) {
+            "Enter the 6-digit OTP code sent to $phoneNumber."
+        } else {
+            "Enter the 6-digit OTP code."
+        }
+
+        if (showToast && currentOtp.isNotEmpty()) {
+            tvOtpInfo.text = "$baseInfo\n[TEST OTP: $currentOtp]"
+            Toast.makeText(this, "TEST OTP: $currentOtp", Toast.LENGTH_LONG).show()
+        } else {
+            tvOtpInfo.text = baseInfo
         }
     }
 

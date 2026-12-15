@@ -27,14 +27,17 @@ class LoginActivity : AppCompatActivity() {
         if (granted) {
             sendOtpAndNavigate(user)
         } else {
+            val otp = generateSixDigitOtp()
+            android.util.Log.d("OTP_DEBUG", "Generated OTP: $otp")
             Toast.makeText(
                 this,
                 "SMS permission denied. OTP will still be generated for testing.",
                 Toast.LENGTH_SHORT
             ).show()
-            navigateToOtpPage(user, generateSixDigitOtp())
+            navigateToOtpPage(user, otp)
         }
     }
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
