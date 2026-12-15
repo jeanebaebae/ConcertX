@@ -366,4 +366,47 @@ class DatabaseHelper(context: Context) :
             }
         }
     }
+
+    fun isUsernameExists(username: String): Boolean {
+        val db = readableDatabase
+        val cursor = db.rawQuery(
+            "SELECT $COL_USER_ID FROM $TABLE_USERS WHERE LOWER($COL_USERNAME) = LOWER(?)",
+            arrayOf(username.trim())
+        )
+        cursor.use {
+            return it.moveToFirst()
+        }
+    }
+
+    fun registerUser(username: String, password: String, email: String, phoneNumber: String): Long {
+        val db = writableDatabase
+        val values = ContentValues().apply {
+            put(COL_USERNAME, username.trim())
+            put(COL_PASSWORD, password)
+            put(COL_EMAIL, email.trim())
+            put(COL_PHONE, phoneNumber.trim())
+        }
+        return db.insert(TABLE_USERS, null, values)
+    }
+
+    fun authenticateUser(username: String, password: String): UserModel? {
+        val db = readableDatabase
+        val cursor = db.rawQuery(
+            "SELECT * FROM $TABLE_USERS WHERE $COL_USERNAME = ? AND $COL_PASSWORD = ?",
+            arrayOf(username.trim(), password)
+        )
+        cursor.use {
+            return if (it.moveToFirst()) {
+                UserModel(
+                    userId = it.getInt(it.getColumnIndexOrThrow(COL_USER_ID)),
+                    email = it.getString(it.getColumnIndexOrThrow(COL_EMAIL)),
+                    username = it.getString(it.getColumnIndexOrThrow(COL_USERNAME)),
+                    phoneNumber = it.getString(it.getColumnIndexOrThrow(COL_PHONE)),
+                    password = it.getString(it.getColumnIndexOrThrow(COL_PASSWORD))
+                )
+            } else {
+                null
+            }
+        }
+    }
 }
