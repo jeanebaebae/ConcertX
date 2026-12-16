@@ -34,8 +34,9 @@ class ConcertAdapter(
         holder.tvCity.text = concert.city
         holder.tvDate.text = concert.date
 
+        val imageModel = resolveConcertAssetImage(concert)
         Glide.with(holder.itemView.context)
-            .load(concert.image)
+            .load(imageModel)
             .placeholder(R.color.blue_soft)
             .error(R.color.blue_soft)
             .into(holder.ivPoster)
@@ -50,5 +51,25 @@ class ConcertAdapter(
     fun updateData(newList: List<ConcertModel>) {
         concerts = newList
         notifyDataSetChanged()
+    }
+
+    private fun resolveConcertAssetImage(concert: ConcertModel): Any {
+        val combined = "${concert.title} ${concert.artist} ${concert.image}".lowercase()
+        return when {
+            combined.contains("lany") -> "file:///android_asset/lany.jpg"
+            combined.contains("niki") -> "file:///android_asset/niki.jpg"
+            combined.contains("tulus") -> "file:///android_asset/tulus.jpg"
+            concert.image.trim().startsWith("http://") ||
+                    concert.image.trim().startsWith("https://") ||
+                    concert.image.trim().startsWith("file:///android_asset/") -> concert.image.trim()
+            concert.image.trim().isNotEmpty() -> {
+                val fileName = concert.image.trim()
+                    .removePrefix("asset/")
+                    .removePrefix("assets/")
+                    .removePrefix("/")
+                "file:///android_asset/$fileName"
+            }
+            else -> R.color.blue_soft
+        }
     }
 }

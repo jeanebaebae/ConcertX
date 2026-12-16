@@ -82,8 +82,9 @@ class ConcertDetailActivity : AppCompatActivity(), OnMapReadyCallback {
         tvStock.text = "Available Stock: ${concert.stock}"
         tvDescription.text = concert.description
 
+        val imageSource = resolveConcertAssetImage(concert)
         Glide.with(this)
-            .load(concert.image)
+            .load(imageSource)
             .placeholder(R.color.blue_soft)
             .error(R.color.blue_soft)
             .into(ivPoster)
@@ -92,7 +93,6 @@ class ConcertDetailActivity : AppCompatActivity(), OnMapReadyCallback {
             .findFragmentById(R.id.map_venue) as SupportMapFragment
         mapFragment.getMapAsync(this)
 
-        // Tombol Buy mulai disabled dan aktif hanya saat input valid
         btnBuy.isEnabled = false
         etQuantity.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -108,6 +108,27 @@ class ConcertDetailActivity : AppCompatActivity(), OnMapReadyCallback {
             handleBuyTicket()
         }
     }
+
+    private fun resolveConcertAssetImage(concert: ConcertModel): Any {
+        val combined = "${concert.title} ${concert.artist} ${concert.image}".lowercase()
+        return when {
+            combined.contains("lany") -> "file:///android_asset/lany.jpg"
+            combined.contains("niki") -> "file:///android_asset/niki.jpg"
+            combined.contains("tulus") -> "file:///android_asset/tulus.jpg"
+            concert.image.trim().startsWith("http://") ||
+                    concert.image.trim().startsWith("https://") ||
+                    concert.image.trim().startsWith("file:///android_asset/") -> concert.image.trim()
+            concert.image.trim().isNotEmpty() -> {
+                val fileName = concert.image.trim()
+                    .removePrefix("asset/")
+                    .removePrefix("assets/")
+                    .removePrefix("/")
+                "file:///android_asset/$fileName"
+            }
+            else -> R.color.blue_soft
+        }
+    }
+
 
     private fun handleBuyTicket() {
         val concert = dbHelper.getConcertById(concertId) ?: return
