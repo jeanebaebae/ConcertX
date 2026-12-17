@@ -1,106 +1,105 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/bg_light">
+    android:background="#0D47A1"
+    android:fillViewport="true">
 
-    <TextView
+    <LinearLayout
+        android:id="@+id/main_register"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:background="@color/blue_primary"
-        android:gravity="center_vertical"
-        android:paddingHorizontal="16dp"
-        android:text="Register - ConcertX"
-        android:textColor="@color/white"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="28dp"
+        android:paddingTop="64dp"
+        android:paddingBottom="40dp">
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/tv_register_brand"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="8dp"
-            app:cardElevation="2dp">
+            android:layout_marginTop="40dp"
+            android:layout_marginBottom="48dp"
+            android:text="ConcertX"
+            android:textColor="#FFFFFF"
+            android:textSize="40sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.02" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+        <EditText
+            android:id="@+id/et_reg_username"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_input_white_rounded"
+            android:hint="Username"
+            android:inputType="textPersonName"
+            android:paddingHorizontal="16dp"
+            android:textColor="#212121"
+            android:textColorHint="#757575"
+            android:textSize="15sp" />
 
-                <EditText
-                    android:id="@+id/et_reg_username"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:backgroundTint="@color/blue_primary"
-                    android:hint="Username"
-                    android:inputType="text"
-                    android:maxLines="1"
-                    android:textColor="@color/text_dark" />
+        <EditText
+            android:id="@+id/et_reg_email"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_input_white_rounded"
+            android:hint="Email"
+            android:inputType="textEmailAddress"
+            android:paddingHorizontal="16dp"
+            android:textColor="#212121"
+            android:textColorHint="#757575"
+            android:textSize="15sp" />
 
-                <EditText
-                    android:id="@+id/et_reg_email"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="10dp"
-                    android:backgroundTint="@color/blue_primary"
-                    android:hint="Email"
-                    android:inputType="textEmailAddress"
-                    android:maxLines="1"
-                    android:textColor="@color/text_dark" />
+        <EditText
+            android:id="@+id/et_reg_phone"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_input_white_rounded"
+            android:hint="Phone Number"
+            android:inputType="phone"
+            android:paddingHorizontal="16dp"
+            android:textColor="#212121"
+            android:textColorHint="#757575"
+            android:textSize="15sp" />
 
-                <EditText
-                    android:id="@+id/et_reg_phone"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="10dp"
-                    android:backgroundTint="@color/blue_primary"
-                    android:hint="Phone Number (10-13 digits)"
-                    android:inputType="phone"
-                    android:maxLines="1"
-                    android:textColor="@color/text_dark" />
+        <EditText
+            android:id="@+id/et_reg_password"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_input_white_rounded"
+            android:hint="Password"
+            android:inputType="textPassword"
+            android:paddingHorizontal="16dp"
+            android:textColor="#212121"
+            android:textColorHint="#757575"
+            android:textSize="15sp" />
 
-                <EditText
-                    android:id="@+id/et_reg_password"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="10dp"
-                    android:backgroundTint="@color/blue_primary"
-                    android:hint="Password (min 5 chars)"
-                    android:inputType="textPassword"
-                    android:maxLines="1"
-                    android:textColor="@color/text_dark" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_register"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_btn_white_rounded"
+            android:text="Register"
+            android:textAllCaps="false"
+            android:textColor="#0D47A1"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
-                <Button
-                    android:id="@+id/btn_register"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="16dp"
-                    android:backgroundTint="@color/blue_primary"
-                    android:text="Register"
-                    android:textColor="@color/white"
-                    android:textStyle="bold" />
+        <TextView
+            android:id="@+id/tv_go_login"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:padding="4dp"
+            android:text="Already have an account? Login"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp" />
 
-                <TextView
-                    android:id="@+id/tv_go_login"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:gravity="center"
-                    android:padding="6dp"
-                    android:text="Already have an account? Login"
-                    android:textColor="@color/blue_primary"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-    </ScrollView>
-</LinearLayout>
+    </LinearLayout>
+
+</ScrollView>

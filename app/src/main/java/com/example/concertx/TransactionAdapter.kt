@@ -43,8 +43,9 @@ class TransactionAdapter(
         holder.etUpdateQty.setText(item.quantity.toString())
         holder.etUpdateQty.error = null
 
+        val imageModel = resolveConcertAssetImage(item)
         Glide.with(holder.itemView.context)
-            .load(item.image)
+            .load(imageModel)
             .placeholder(R.color.blue_soft)
             .error(R.color.blue_soft)
             .into(holder.ivPoster)
@@ -83,5 +84,26 @@ class TransactionAdapter(
     fun updateData(newList: List<TransactionItemModel>) {
         items = newList
         notifyDataSetChanged()
+    }
+
+    private fun resolveConcertAssetImage(item: TransactionItemModel): Any {
+        val combined = "${item.title} ${item.image}".lowercase()
+        val raw = item.image.trim()
+        return when {
+            combined.contains("lany") -> "file:///android_asset/lany.jpg"
+            combined.contains("niki") -> "file:///android_asset/niki.jpg"
+            combined.contains("tulus") -> "file:///android_asset/tulus.jpg"
+            raw.startsWith("http://") ||
+                    raw.startsWith("https://") ||
+                    raw.startsWith("file:///android_asset/") -> raw
+            raw.isNotEmpty() -> {
+                val fileName = raw
+                    .removePrefix("asset/")
+                    .removePrefix("assets/")
+                    .removePrefix("/")
+                "file:///android_asset/$fileName"
+            }
+            else -> R.color.blue_soft
+        }
     }
 }
