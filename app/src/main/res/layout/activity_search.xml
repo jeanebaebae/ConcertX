@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_search"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -8,8 +9,10 @@
 
     <!-- Header Biru -->
     <LinearLayout
+        android:id="@+id/header_search"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
         android:background="@color/blue_primary"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -44,7 +47,8 @@
     <TextView
         android:id="@+id/tv_no_concerts"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:gravity="center"
         android:text="No concerts found"
         android:textColor="@color/text_muted"
@@ -55,7 +59,8 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_search_results"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:clipToPadding="false"
         android:paddingHorizontal="12dp"
         android:paddingBottom="12dp" />

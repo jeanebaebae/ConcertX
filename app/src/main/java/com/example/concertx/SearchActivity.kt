@@ -7,7 +7,10 @@ import android.text.TextWatcher
 import android.view.View
 import android.widget.EditText
 import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
@@ -20,7 +23,24 @@ class SearchActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_search)
+
+        // Agar header biru penuh sampai atas tapi teks tidak tertutup status bar
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.header_search)) { v, insets ->
+            val statusBar = insets.getInsets(WindowInsetsCompat.Type.statusBars())
+            v.setPadding(v.paddingLeft, statusBar.top, v.paddingRight, v.paddingBottom)
+            insets
+        }
+
+        // Agar bagian bawah list tidak tertutup navigation bar atau keyboard
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root_search)) { v, insets ->
+            val bottomInsets = insets.getInsets(
+                WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.ime()
+            )
+            v.setPadding(bottomInsets.left, 0, bottomInsets.right, bottomInsets.bottom)
+            insets
+        }
 
         dbHelper = DatabaseHelper(this)
 

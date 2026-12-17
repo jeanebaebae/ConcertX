@@ -328,7 +328,7 @@ class DatabaseHelper(context: Context) :
             put(COL_QUANTITY, newQuantity)
         }
         return db.update(
-            TABLE_TRANSACTION,
+            "\"$TABLE_TRANSACTION\"",
             values,
             "$COL_TRANSACTION_ID = ?",
             arrayOf(transactionId.toString())
@@ -338,11 +338,12 @@ class DatabaseHelper(context: Context) :
     fun deleteTransaction(transactionId: Int): Boolean {
         val db = writableDatabase
         return db.delete(
-            TABLE_TRANSACTION,
+            "\"$TABLE_TRANSACTION\"",
             "$COL_TRANSACTION_ID = ?",
             arrayOf(transactionId.toString())
         ) > 0
     }
+
 
     // --- USER PROFILE ---
 
